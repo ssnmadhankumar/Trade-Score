@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Epic Trade Setup — Elite 100 Score</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+input{padding:6px;width:80px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #ddd}
+.badge{padding:6px 10px;border-radius:20px;font-weight:bold}
+.green{background:#22c55e;color:white}
+.lime{background:#84cc16}
+.yellow{background:#facc15}
+.orange{background:#fb923c}
+.red{background:#ef4444;color:white}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Epic Trade Setup — Elite 100 Score</h2>
+<p>Nifty Tuesday Straddle • Entry 3:15–3:25 PM</p>
+</div>
+
+<div class="card">
+<h3>Score Entry</h3>
+
+<div>Weekly Candle (0-15) <input type="number" id="weekly" max="15"></div>
+<div>Tuesday Momentum (0-15) <input type="number" id="tuesday" max="15"></div>
+<div>Compression (0-10) <input type="number" id="compression" max="10"></div>
+<div>India VIX (0-15) <input type="number" id="vix" max="15"></div>
+<div>Movement Size (0-10) <input type="number" id="moveSize" max="10"></div>
+<div>Global Markets (0-10) <input type="number" id="global" max="10"></div>
+<div>Major Event (0-10) <input type="number" id="event" max="10"></div>
+<div>Rollover Strength (0-10) <input type="number" id="rollover" max="10"></div>
+<div>Premium Behaviour (0-5) <input type="number" id="premium" max="5"></div>
+
+<br>
+<button onclick="calculate()">Calculate Score</button>
+</div>
+
+<div class="card">
+<h3>Probability Output</h3>
+<h1 id="total">0</h1>
+<span id="signal" class="badge"></span>
+<p id="bias"></p>
+</div>
+
+<script>
+
+function calculate(){
+
+let weekly=+document.getElementById("weekly").value||0
+let tuesday=+document.getElementById("tuesday").value||0
+let compression=+document.getElementById("compression").value||0
+let vix=+document.getElementById("vix").value||0
+let moveSize=+document.getElementById("moveSize").value||0
+let global=+document.getElementById("global").value||0
+let event=+document.getElementById("event").value||0
+let rollover=+document.getElementById("rollover").value||0
+let premium=+document.getElementById("premium").value||0
+
+let total=weekly+tuesday+compression+vix+moveSize+global+event+rollover+premium
+
+document.getElementById("total").innerText=total
+
+let label=""
+let color=""
+
+if(total>=80){label="Explosive Week";color="green"}
+else if(total>=65){label="Good Setup";color="lime"}
+else if(total>=50){label="Average Week";color="yellow"}
+else if(total>=35){label="Weak Week";color="orange"}
+else{label="Dead Week Risk";color="red"}
+
+let signal=document.getElementById("signal")
+signal.innerText=label
+signal.className="badge "+color
+
+let bias="Mild directional bias"
+
+if(weekly>=10 && tuesday>=10 && global>=5)
+bias="Directional bias likely"
+
+if(weekly<=5 && tuesday<=5)
+bias="No clear direction"
+
+document.getElementById("bias").innerText=bias
+
+}
+
+</script>
+
+</body>
+</html>
